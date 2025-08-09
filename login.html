@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل الدخول</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        direction: rtl;
+    }
+    .container {
+        background: white;
+        padding: 20px 30px;
+        border-radius: 15px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        width: 300px;
+        text-align: center;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+    button {
+        padding: 10px 20px;
+        background: #4facfe;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #00c6ff;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>تسجيل الدخول</h2>
+    <input type="text" id="name" placeholder="أدخل اسمك">
+    <input type="number" id="code" placeholder="أدخل الكود">
+    <button onclick="login()">دخول</button>
+    <p id="message" style="color:red;"></p>
+</div>
+
+<script>
+    const allowedCodes = ["482957", "130684", "769201", "554038", "907316"];
+
+    function login() {
+        const name = document.getElementById("name").value.trim();
+        const code = document.getElementById("code").value.trim();
+        const message = document.getElementById("message");
+
+        if (!name || !code) {
+            message.textContent = "من فضلك أدخل جميع البيانات";
+            return;
+        }
+
+        let usedCodes = JSON.parse(localStorage.getItem("usedCodes")) || [];
+
+        if (!allowedCodes.includes(code)) {
+            message.textContent = "الكود غير صحيح";
+            return;
+        }
+
+        if (usedCodes.includes(code)) {
+            message.textContent = "تم استخدام هذا الكود من قبل";
+            return;
+        }
+
+        usedCodes.push(code);
+        localStorage.setItem("usedCodes", JSON.stringify(usedCodes));
+        localStorage.setItem("studentName", name);
+
+        window.location.href = "quiz.html";
+    }
+</script>
+</body>
+</html>

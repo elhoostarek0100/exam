@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>اختبار</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #8360c3, #2ebf91);
+        padding: 20px;
+        direction: rtl;
+    }
+    .question {
+        background: white;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 10px;
+        box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+    }
+    button {
+        padding: 10px 20px;
+        margin-top: 10px;
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+<h2 id="welcome"></h2>
+
+<div id="quiz">
+    <div class="question">
+        <p>1. ما هي عاصمة فرنسا؟</p>
+        <input type="radio" name="q1" value="0"> برلين<br>
+        <input type="radio" name="q1" value="0"> مدريد<br>
+        <input type="radio" name="q1" value="1"> باريس<br>
+        <input type="radio" name="q1" value="0"> روما
+    </div>
+    <div class="question">
+        <p>2. أي كوكب يُعرف بالكوكب الأحمر؟</p>
+        <input type="radio" name="q2" value="1"> المريخ<br>
+        <input type="radio" name="q2" value="0"> الزهرة<br>
+        <input type="radio" name="q2" value="0"> عطارد<br>
+        <input type="radio" name="q2" value="0"> زحل
+    </div>
+    <div class="question">
+        <p>3. كم عدد قارات العالم؟</p>
+        <input type="radio" name="q3" value="0"> 5<br>
+        <input type="radio" name="q3" value="0"> 6<br>
+        <input type="radio" name="q3" value="1"> 7<br>
+        <input type="radio" name="q3" value="0"> 8
+    </div>
+    <div class="question">
+        <p>4. من هو مؤلف رواية "البؤساء"؟</p>
+        <input type="radio" name="q4" value="1"> فيكتور هوغو<br>
+        <input type="radio" name="q4" value="0"> تشارلز ديكنز<br>
+        <input type="radio" name="q4" value="0"> نجيب محفوظ<br>
+        <input type="radio" name="q4" value="0"> دوستويفسكي
+    </div>
+    <div class="question">
+        <p>5. ما هي أكبر قارة في العالم من حيث المساحة؟</p>
+        <input type="radio" name="q5" value="1"> آسيا<br>
+        <input type="radio" name="q5" value="0"> أفريقيا<br>
+        <input type="radio" name="q5" value="0"> أمريكا الشمالية<br>
+        <input type="radio" name="q5" value="0"> أوروبا
+    </div>
+</div>
+
+<button onclick="submitQuiz()">إرسال</button>
+<p id="result" style="font-weight:bold;"></p>
+
+<script>
+    const name = localStorage.getItem("studentName");
+    if (!name) {
+        window.location.href = "login.html";
+    }
+    document.getElementById("welcome").textContent = "مرحباً " + name + "، أجب على الأسئلة:";
+
+    function submitQuiz() {
+        let score = 0;
+        for (let i = 1; i <= 5; i++) {
+            let answer = document.querySelector(`input[name="q${i}"]:checked`);
+            if (answer) {
+                score += parseInt(answer.value);
+            }
+        }
+        document.getElementById("result").textContent = "نتيجتك: " + score + " من 5";
+    }
+</script>
+</body>
+</html>
